@@ -6,9 +6,10 @@ Cross-project standards. One canonical place for the rules that apply to everyth
 
 ```
 my-standards/
+├── install.ps1               copies the Cursor rule into every repo
 ├── design/
 │   ├── DESIGN-STANDARD.md    the quality bar. Normative, identical everywhere.
-│   └── design.mdc            Cursor rule file. Copy into each project.
+│   └── design.mdc            Cursor rule file. Self-contained, installed per repo.
 ├── seo/
 │   └── SEO-MASTER.md         technical SEO, and rebuild discipline above all.
 ├── templates/
@@ -32,23 +33,52 @@ my-standards/
 
 **A standard is applied, not copied.**
 
-`DESIGN-STANDARD.md` is the quality bar and it is identical in every project, so it stays here and is read from here. Nothing gets copied into projects, so nothing can go stale.
+`DESIGN-STANDARD.md` is the quality bar and it is identical in every project, so it lives here and is read from here. Nothing gets copied into projects, so nothing can go stale.
 
 What each project holds is the *outcome* of applying that standard: its own `design-dna/`. Those files are supposed to differ from each other. RacketKopen and HormuzEye should not look alike, so there is no master version of them to drift out of date.
 
-The one file that does get copied is `design/design.mdc`, because Cursor requires it to live inside the project. Treat it as generated: when it changes here, re-copy it, do not edit the copies.
+The one exception is `design/design.mdc`, because Cursor requires the rule to live inside the project. It is therefore written to be **self-contained**: it carries the baseline itself rather than pointing at a file outside the repo. Treat the copies as generated. When the rule changes here, re-run the installer; never edit a copy.
 
-## Setting up a new project
+## The rule works in two modes
+
+**Project with `design-dna/`.** Cursor reads `DESIGN-DNA.md` and `BRAND.md` first and follows those values exactly. The baseline still applies where the DNA is silent.
+
+**Project without `design-dna/`.** Cursor follows the baseline in the rule itself: no default easing, no pure black and white, no symmetric hero, density check, hands off URLs and analytics. It also says once that there is no project DNA yet, so defining one stays a deliberate decision rather than something that quietly never happens.
+
+This is why the rule can go into every repository straight away, while `design-dna/` is only created for projects actually being worked on.
+
+**Do not put empty templates in repositories you are not working on.** An unfilled `DESIGN-DNA.md` is worse than none: it removes the "no DNA here" signal without providing any decisions, so the agent proceeds as if a system exists.
+
+## Rolling the rule out to every repository
+
+From the `my-standards` folder:
 
 ```powershell
-# from the project root
-mkdir design-dna
-copy C:\Users\adria\Repos\my-standards\templates\*.md design-dna\
-mkdir .cursor\rules
-copy C:\Users\adria\Repos\my-standards\design\design.mdc .cursor\rules\design.mdc
+.\install.ps1
 ```
 
-Then run the `flagship-design` skill in Claude to fill in `BRAND.md`, `REFERENCES.md` and `DESIGN-DNA.md`. Cursor picks up the rule automatically and reads `design-dna/` before touching UI.
+It finds every git repository directly under `C:\Users\adria\Repos`, shows what it will do per repo, and asks for confirmation before writing. It only ever creates `.cursor\rules\design.mdc`. It deletes nothing and touches no source files.
+
+Another root folder, or no confirmation prompt:
+
+```powershell
+.\install.ps1 -ReposRoot "D:\Code" -Force
+```
+
+Re-run it whenever `design/design.mdc` changes. Repositories that already have the current version are skipped.
+
+The new files are not committed for you. Commit `.cursor/rules/design.mdc` per project when you next work in it.
+
+## Setting up a project properly
+
+Do this when you actually start design work on a project, not in advance.
+
+```powershell
+mkdir design-dna
+copy C:\Users\adria\Repos\my-standards\templates\*.md design-dna\
+```
+
+Then run the `flagship-design` skill in Claude to fill in `BRAND.md`, `REFERENCES.md` and `DESIGN-DNA.md`. Cursor picks the rule up automatically and switches to the strict mode as soon as `DESIGN-DNA.md` exists.
 
 ## The one hard rule
 
@@ -59,5 +89,5 @@ An agent that rewrites the design source it is supposed to follow turns that sou
 ## Keeping this repo honest
 
 - When a rule turns out to be wrong in practice, change it here rather than quietly ignoring it in one project. A standard nobody follows is worse than none, because it creates false confidence.
-- The `flagship-design` skill and `templates/DESIGN-DNA.md` overlap deliberately: the skill is the source, the template is the readable copy for Cursor and for reading on GitHub. Update the skill first.
+- The `flagship-design` skill and `templates/DESIGN-DNA.md` overlap deliberately: the skill is the source, the template is the readable copy for Cursor and for GitHub. Update the skill first.
 - Keep a short changelog in commit messages. When a project's design goes wrong six months from now, the first question is which version of the standard it was built against.

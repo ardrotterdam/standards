@@ -1,60 +1,74 @@
 ---
-description: Design rules. Read design-dna/ before touching any UI, and never write to it.
-globs: ["**/*.tsx", "**/*.jsx", "**/*.ts", "**/*.css", "**/*.html", "**/*.astro", "**/*.vue", "**/*.svelte"]
+description: Design rules. Read design-dna/ first when it exists, and never write to it.
+globs: ["**/*.tsx", "**/*.jsx", "**/*.ts", "**/*.css", "**/*.scss", "**/*.html", "**/*.astro", "**/*.vue", "**/*.svelte"]
 alwaysApply: false
 ---
 
 # Design rules
 
-## Read first
+Generated file. Source: `my-standards/design/design.mdc`. Do not edit this copy; update the source and re-run the installer.
 
-Before creating or changing any UI, read in this order:
+## Two modes
 
-1. `design-dna/BRAND.md` (what this project is)
-2. `design-dna/DESIGN-DNA.md` (the actual values and rules)
-3. `COMPANY-DNA.md` if present (brand governance: names, logo, official colors)
+**If `design-dna/DESIGN-DNA.md` exists in this project**, read it before touching any UI, together with `design-dna/BRAND.md` and `COMPANY-DNA.md` if present. Those files decide every value. Everything below still applies, but the project files win wherever they are more specific.
 
-If `design-dna/DESIGN-DNA.md` does not exist, stop and say so. Do not design from scratch and do not infer a system from the existing code. The design system is decided elsewhere, not derived from what happens to be in the repo.
+**If it does not exist**, this project has no design DNA yet. Follow the rules below as the baseline, and say once at the start of design work that there is no project DNA, so the choice to define one can be made deliberately. Do not infer a design system from the existing code and present it as if it were decided.
 
 ## Never write to design-dna/
 
-`design-dna/` is read-only for you. Do not create, edit, reformat or "improve" anything in that folder, even when a file there looks wrong, outdated or contradicts the code.
+`design-dna/` and `COMPANY-DNA.md` are read-only for you. Do not create, edit, reformat or improve anything there, even when a file looks wrong, outdated, or contradicts the code.
 
 When you find a contradiction, report it and stop. Say which file says what, and wait. A design source that gets silently rewritten by the agent following it stops being a source.
 
-The same applies to `COMPANY-DNA.md`.
+## Use exact values
 
-## Use the exact values
+Every size, color, spacing, duration and easing value comes from the DNA verbatim when it exists.
 
-Every size, color, spacing, duration and easing value comes from `DESIGN-DNA.md` verbatim.
-
-Do not interpolate, round, or invent an in-between value because it "looks better". If a value you need is not in the DNA, stop and ask for it.
+Do not interpolate, round, or invent an in-between value because it looks better. If a value you need is not defined, stop and ask.
 
 This matters more than it looks. Plausible invented values are how a site drifts into looking generic one component at a time: nothing is wrong at any single step, and the result is average.
 
 ## Never use
 
-- Default easing: `ease`, `ease-in-out`, `linear`, `transition-all`. Use the two curves named in the DNA. `linear` is allowed only for continuous loops.
-- Pure `#000` or `#fff`. Neutrals carry the tint defined in the DNA.
+- Default easing: `ease`, `ease-in-out`, `linear`, `transition-all`. Use deliberate curves. `linear` is allowed only for continuous loops.
+- Pure `#000` or `#fff`. Neutrals carry a tint.
 - Purple-to-blue gradients, or anything resembling a default AI product.
 - The symmetric hero: centered headline, centered subtitle, two buttons side by side, gradient blob behind.
-- Three feature cards in a row with an outlined icon in a rounded square.
-- Identical vertical padding on every section. Use the padding ladder from the DNA.
-- Em dashes and en dashes, anywhere, including copy and comments.
+- Three feature cards in a row, each with an outlined icon in a rounded square.
+- Identical vertical padding on every section. Rhythm requires variation.
+- A type scale where the largest heading is only about twice the body size. Use real contrast.
+- More than one accent color. Semantic colors (in stock, sale, error, warning, success) are a separate system, kept visibly distinct from the accent.
+- Em dashes and en dashes, anywhere, including copy and code comments.
+
+On commerce specifically, also avoid: product cards that are photo-large and data-small while the visitor came to compare data; a comparison view built as parallel columns of the same table; filter pages that only remove results and never show where a product sits in the field.
 
 ## Density
 
-A section with fewer than three deliberate visual decisions is too thin, even when it matches the tokens. Surfaces have properties: gradient, edge, shadow, texture. A panel is not a flat rectangle with a border radius.
+A section with fewer than three deliberate visual decisions is too thin, even when it matches the tokens.
 
-If you are unsure whether a section is finished, count the decisions before saying it is done.
+Density is not more elements. It is more finish on the same elements: a surface has a gradient implying a light source, an edge where that light catches, a shadow lifting it off the background, texture that survives at high zoom. A panel is not a flat rectangle with a border radius.
+
+If you are unsure whether a section is finished, count the deliberate decisions before saying it is done.
 
 ## Motion
 
-Two easing curves per project, taken from the DNA. Durations follow the ladder: micro 120 to 200ms, element 350 to 600ms, section 800 to 1400ms.
+Two easing curves per project, one for entrances and one for interface states. Useful curves:
 
-Animate only `transform` and `opacity`.
+```css
+--ease-out-expo:     cubic-bezier(0.16, 1, 0.30, 1);
+--ease-out-quart:    cubic-bezier(0.25, 1, 0.50, 1);
+--ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+```
+
+Duration ladder: micro (hover, focus, press) 120 to 200ms, element (card, dropdown, accordion) 350 to 600ms, section (hero, pinned sequence) 800 to 1400ms. Stagger 40 to 70ms between words, 80 to 120ms between cards.
+
+Animate only `transform` and `opacity`. Entrance distances of 16 to 40px read as expensive; 100px reads as cheap.
 
 Always implement `prefers-reduced-motion`, and never leave an element stranded at `opacity: 0` when its reveal animation is disabled.
+
+## Accessibility
+
+Keyboard reaches everything in a sensible order. Focus states visible and passing contrast; never `outline: none` without a replacement. One `h1` per page, real heading hierarchy. Form errors never communicated by color alone.
 
 ## Do not break
 
@@ -65,14 +79,15 @@ Unless explicitly asked, never change:
 - Form endpoints and their field names
 - `sitemap.xml`, `robots.txt`, canonical tags, structured data
 - Page titles and meta descriptions
+- Search Console verification files in the site root (for example `google*.html`)
 
-On a redesign these carry real value that is invisible in the code. See `seo/SEO-MASTER.md` in the standards repo.
+On a site that already ranks these carry real value that is invisible in a diff. When a change would touch any of them, say so before making it.
 
 ## Before you say it is done
 
-- Values all trace back to the DNA
+- Values trace back to the DNA, or to the baseline above when there is no DNA
 - Nothing from the "never use" list is present
 - Density check passed
-- Reduced motion verified
+- Reduced motion verified, no stranded elements
 - Keyboard reachable, focus visible
 - Nothing in the "do not break" list changed
