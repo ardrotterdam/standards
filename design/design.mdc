@@ -1,0 +1,78 @@
+---
+description: Design rules. Read design-dna/ before touching any UI, and never write to it.
+globs: ["**/*.tsx", "**/*.jsx", "**/*.ts", "**/*.css", "**/*.html", "**/*.astro", "**/*.vue", "**/*.svelte"]
+alwaysApply: false
+---
+
+# Design rules
+
+## Read first
+
+Before creating or changing any UI, read in this order:
+
+1. `design-dna/BRAND.md` (what this project is)
+2. `design-dna/DESIGN-DNA.md` (the actual values and rules)
+3. `COMPANY-DNA.md` if present (brand governance: names, logo, official colors)
+
+If `design-dna/DESIGN-DNA.md` does not exist, stop and say so. Do not design from scratch and do not infer a system from the existing code. The design system is decided elsewhere, not derived from what happens to be in the repo.
+
+## Never write to design-dna/
+
+`design-dna/` is read-only for you. Do not create, edit, reformat or "improve" anything in that folder, even when a file there looks wrong, outdated or contradicts the code.
+
+When you find a contradiction, report it and stop. Say which file says what, and wait. A design source that gets silently rewritten by the agent following it stops being a source.
+
+The same applies to `COMPANY-DNA.md`.
+
+## Use the exact values
+
+Every size, color, spacing, duration and easing value comes from `DESIGN-DNA.md` verbatim.
+
+Do not interpolate, round, or invent an in-between value because it "looks better". If a value you need is not in the DNA, stop and ask for it.
+
+This matters more than it looks. Plausible invented values are how a site drifts into looking generic one component at a time: nothing is wrong at any single step, and the result is average.
+
+## Never use
+
+- Default easing: `ease`, `ease-in-out`, `linear`, `transition-all`. Use the two curves named in the DNA. `linear` is allowed only for continuous loops.
+- Pure `#000` or `#fff`. Neutrals carry the tint defined in the DNA.
+- Purple-to-blue gradients, or anything resembling a default AI product.
+- The symmetric hero: centered headline, centered subtitle, two buttons side by side, gradient blob behind.
+- Three feature cards in a row with an outlined icon in a rounded square.
+- Identical vertical padding on every section. Use the padding ladder from the DNA.
+- Em dashes and en dashes, anywhere, including copy and comments.
+
+## Density
+
+A section with fewer than three deliberate visual decisions is too thin, even when it matches the tokens. Surfaces have properties: gradient, edge, shadow, texture. A panel is not a flat rectangle with a border radius.
+
+If you are unsure whether a section is finished, count the decisions before saying it is done.
+
+## Motion
+
+Two easing curves per project, taken from the DNA. Durations follow the ladder: micro 120 to 200ms, element 350 to 600ms, section 800 to 1400ms.
+
+Animate only `transform` and `opacity`.
+
+Always implement `prefers-reduced-motion`, and never leave an element stranded at `opacity: 0` when its reveal animation is disabled.
+
+## Do not break
+
+Unless explicitly asked, never change:
+
+- Existing URLs and route paths
+- Element ids and classes that analytics or forms depend on
+- Form endpoints and their field names
+- `sitemap.xml`, `robots.txt`, canonical tags, structured data
+- Page titles and meta descriptions
+
+On a redesign these carry real value that is invisible in the code. See `seo/SEO-MASTER.md` in the standards repo.
+
+## Before you say it is done
+
+- Values all trace back to the DNA
+- Nothing from the "never use" list is present
+- Density check passed
+- Reduced motion verified
+- Keyboard reachable, focus visible
+- Nothing in the "do not break" list changed
