@@ -12,7 +12,9 @@ Generated file. Source: `my-standards/design/design.mdc`. Do not edit this copy;
 
 **If `design-dna/DESIGN-DNA.md` exists in this project**, read it before touching any UI, together with `design-dna/BRAND.md` and `COMPANY-DNA.md` if present. Those files decide every value. Everything below still applies, but the project files win wherever they are more specific.
 
-**If it does not exist**, this project has no design DNA yet. Follow the rules below as the baseline, and say once at the start of design work that there is no project DNA, so the choice to define one can be made deliberately. Do not infer a design system from the existing code and present it as if it were decided.
+**If it does not exist**, this project has no design DNA yet. Follow the rules below as the baseline for routine or small UI work, and say once at the start of design work that there is no project DNA, so the choice to define one can be made deliberately. Do not infer a design system from the existing code and present it as if it were decided.
+
+The baseline prevents generic work. It is not a licence to invent a major visual direction. For major subjective decisions (hero, header/navigation, major typography, overall visual language, landing-page redesign, gallery style, important cards/tables, large motion direction): understand what the user wants, ask for inspiration when useful, propose 2-3 options if direction is unclear, and wait for approval before implementing.
 
 ## Never write to design-dna/
 

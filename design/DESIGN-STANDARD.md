@@ -4,7 +4,7 @@ The quality bar every project must reach, and the specific things that stop it f
 
 This document is **normative**: it describes what the result must be. It does not describe how to arrive at it. The process (intake, positioning, research, concept, structure, DNA, build) lives in the `flagship-design` skill and runs in Claude.
 
-Read this before touching any UI. It applies to every project without exception.
+Read this before touching any UI. The quality standard is global. Individual rules are applied where relevant to the project type, interface, and task. That does not lower the bar for websites, ecommerce, landing pages, or public-facing products.
 
 ---
 

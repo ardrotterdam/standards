@@ -2,27 +2,33 @@
 
 Cross-project standards. One canonical place for the rules that apply to everything, so each project only has to hold what makes it different.
 
+This file explains **what this repository is**. How to use it on a real project is in [`CORE-WORKFLOW.md`](CORE-WORKFLOW.md): study the standards, audit the project, select what applies, ask before guessing, then implement in verified phases. Prefer that loop over one giant implementation prompt.
+
+Global standards stay here. Project-specific decisions stay in the project repository.
+
 ## Structure
 
 ```
 my-standards/
+├── README.md                 what this repository is
+├── CORE-WORKFLOW.md          how to use the standards in a real project
 ├── install.ps1               copies the Cursor rule into every repo
 ├── design/
 │   ├── DESIGN-STANDARD.md    the quality bar. Normative, identical everywhere.
 │   └── design.mdc            Cursor rule file. Self-contained, installed per repo.
 ├── seo/
 │   └── SEO-MASTER.md         technical SEO, and rebuild discipline above all.
-├── templates/
-│   ├── DESIGN-DNA.md         per-project design decisions
-│   ├── BRAND.md              per-project positioning, short
-│   └── REFERENCES.md         per-project research
-└── README.md
+└── templates/
+    ├── DESIGN-DNA.md         per-project design decisions
+    ├── BRAND.md              per-project positioning, short
+    └── REFERENCES.md         per-project research
 ```
 
 ## Which document governs what
 
 | Question | Document |
 |---|---|
+| How do I apply these standards to a project? | [`CORE-WORKFLOW.md`](CORE-WORKFLOW.md) |
 | What does good design mean here? | `design/DESIGN-STANDARD.md` |
 | How should Cursor behave? | `design/design.mdc` |
 | How do I not destroy my rankings? | `seo/SEO-MASTER.md` |
