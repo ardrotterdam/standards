@@ -18,6 +18,8 @@ my-standards/
 │   └── design.mdc            Cursor rule file. Self-contained, installed per repo.
 ├── seo/
 │   └── SEO-MASTER.md         technical SEO, and rebuild discipline above all.
+├── engineering/
+│   └── MIGRATION-PLAYBOOK.md static HTML to Next.js, step by step, with agent safety lines
 └── templates/
     ├── DESIGN-DNA.md         per-project design decisions
     ├── BRAND.md              per-project positioning, short
@@ -32,6 +34,7 @@ my-standards/
 | What does good design mean here? | `design/DESIGN-STANDARD.md` |
 | How should Cursor behave? | `design/design.mdc` |
 | How do I not destroy my rankings? | `seo/SEO-MASTER.md` |
+| How do I move a site from HTML to Next.js safely? | `engineering/MIGRATION-PLAYBOOK.md` |
 | What does *this* project look like? | the project's own `design-dna/` |
 | How do I get to a design DNA? | the `flagship-design` Claude skill |
 
