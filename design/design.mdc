@@ -72,6 +72,17 @@ Always implement `prefers-reduced-motion`, and never leave an element stranded a
 
 Keyboard reaches everything in a sensible order. Focus states visible and passing contrast; never `outline: none` without a replacement. One `h1` per page, real heading hierarchy. Form errors never communicated by color alone.
 
+## First impression and findability
+
+A visitor from Google must feel "I found it" in the first second, and find what they came for in seconds.
+
+- **First second.** One clear main message above the fold, in the customer's words. One strong, authentic image, with no stock clichés and no AI look. Calm layout, generous whitespace, clear hierarchy. LCP under 2.5 seconds on mobile, no layout shift. No popups, content-covering cookie walls or competing buttons in the first screen.
+- **Find it fast.** Main action (for example "Book now") visible above the fold on mobile and desktop. Main navigation at most 6 items, labelled in customers' search words. Key forms and booking flows one click from the main navigation. Each page answers its search question near the top. Breadcrumbs on deeper pages, site search beyond about 30 pages. Any key page within 3 clicks.
+- **Polish.** Every link, button and menu item has a clear hover and active state; a slightly lighter background alone is not enough. Smart sticky header: hides on scroll down, returns on scroll up. Animations follow the motion rules above. Forms: few fields, clear labels, friendly errors, a confirmation email in the brand's style.
+- **Trust.** Real contact details, address and company information easy to find. Prices, dates and availability concrete and current, never expired. Reviews, certifications and partners only if real.
+
+Check: 5-second test (what is it, who is it for, what next), every page at 375px before desktop, and time the clicks to the main action from the homepage and from a blog post.
+
 ## Do not break
 
 Unless explicitly asked, never change:

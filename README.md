@@ -15,6 +15,7 @@ my-standards/
 ├── install.ps1               copies the Cursor rule into every repo
 ├── design/
 │   ├── DESIGN-STANDARD.md    the quality bar. Normative, identical everywhere.
+│   ├── FIRST-IMPRESSION-UX.md first second, findability, interaction polish, trust
 │   └── design.mdc            Cursor rule file. Self-contained, installed per repo.
 ├── seo/
 │   └── SEO-MASTER.md         technical SEO, and rebuild discipline above all.
@@ -32,6 +33,7 @@ my-standards/
 |---|---|
 | How do I apply these standards to a project? | [`CORE-WORKFLOW.md`](CORE-WORKFLOW.md) |
 | What does good design mean here? | `design/DESIGN-STANDARD.md` |
+| Does the site win the first second, and can visitors find things fast? | `design/FIRST-IMPRESSION-UX.md` |
 | How should Cursor behave? | `design/design.mdc` |
 | How do I not destroy my rankings? | `seo/SEO-MASTER.md` |
 | How do I move a site from HTML to Next.js safely? | `engineering/MIGRATION-PLAYBOOK.md` |
