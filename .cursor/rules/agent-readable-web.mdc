@@ -1,0 +1,55 @@
+---
+description: Agent-readable web DNA
+alwaysApply: true
+---
+
+# DNA: Agent Readable Web
+
+General rule for every web shop, blog and site Ard builds. People still visit, but more and more often an AI (artificial intelligence) agent visits on their behalf. It reads, compares and sometimes buys. If the agent cannot read us, we do not exist.
+
+## The core principle
+
+Every page must be clear for two readers: a human and an AI agent. The human wants trust and a friendly tone. The agent wants facts it can read without guessing.
+
+## 1. Structured data first
+
+Use schema.org markup in JSON-LD (JavaScript Object Notation for Linked Data) on every relevant page.
+
+- Shops: Product, Offer, AggregateRating, Review, Brand, MerchantReturnPolicy, ShippingDetails.
+- Blogs: Article, Author (Person), Organization, FAQPage, BreadcrumbList.
+- Every site: Organization and WebSite with contact details.
+
+Price, currency, stock status, delivery time and return policy must always be present and correct.
+
+## 2. Product data in plain facts
+
+Write who the product is for, not only what it is. Example for a padel racket: suitable for beginners, round shape, soft core, weight 355 grams, good control.
+
+- State skill level, use case and key specs as clear fields.
+- Keep units and numbers consistent across the whole catalog.
+- No vague claims without a fact behind them.
+
+## 3. Alt text on every image
+
+Describe what the image shows and why it matters. Example: "Round padel racket with soft core, suitable for beginners, front view." Never leave alt text empty on product or content images.
+
+## 4. Metadata
+
+- A unique meta title and meta description on every page.
+- The title names the product or topic and the key fit, such as "beginner".
+- Open Graph tags for sharing.
+
+## 5. Clean, readable pages
+
+- Content in the HTML (HyperText Markup Language), not hidden behind heavy scripts.
+- Logical headings, one topic per page.
+- Fast loading and a clean sitemap.
+- Allow trusted AI crawlers in robots.txt unless there is a reason not to.
+
+## 6. Trust signals
+
+Agents weigh trust too. Show real reviews, clear contact details, the KVK (Kamer van Koophandel, Dutch Chamber of Commerce) number, return conditions and delivery promises you can keep.
+
+## 7. Check before launch
+
+Before any site goes live, test the structured data with a validator and ask yourself: if an agent got the task "buy a good beginner product for me", would it pick us?
