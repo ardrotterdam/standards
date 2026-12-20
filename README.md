@@ -12,7 +12,7 @@ Global standards stay here. Project-specific decisions stay in the project repos
 my-standards/
 ├── README.md                 what this repository is
 ├── CORE-WORKFLOW.md          how to use the standards in a real project
-├── SECOND-BRAIN.md           where every brand's and book's second brain lives
+├── SECOND-BRAIN.md           where every project's second brain lives
 ├── install.ps1               copies the Cursor rule into every repo
 ├── design/
 │   ├── DESIGN-STANDARD.md    the quality bar. Normative, identical everywhere.
