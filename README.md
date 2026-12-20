@@ -12,6 +12,7 @@ Global standards stay here. Project-specific decisions stay in the project repos
 my-standards/
 ├── README.md                 what this repository is
 ├── CORE-WORKFLOW.md          how to use the standards in a real project
+├── SECOND-BRAIN.md           where every brand's and book's second brain lives
 ├── install.ps1               copies the Cursor rule into every repo
 ├── design/
 │   ├── DESIGN-STANDARD.md    the quality bar. Normative, identical everywhere.
@@ -32,6 +33,7 @@ my-standards/
 | Question | Document |
 |---|---|
 | How do I apply these standards to a project? | [`CORE-WORKFLOW.md`](CORE-WORKFLOW.md) |
+| Where does a project's second brain live? | [`SECOND-BRAIN.md`](SECOND-BRAIN.md) |
 | What does good design mean here? | `design/DESIGN-STANDARD.md` |
 | Does the site win the first second, and can visitors find things fast? | `design/FIRST-IMPRESSION-UX.md` |
 | How should Cursor behave? | `design/design.mdc` |
