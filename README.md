@@ -22,6 +22,10 @@ my-standards/
 │   └── SEO-MASTER.md         technical SEO, and rebuild discipline above all.
 ├── engineering/
 │   └── MIGRATION-PLAYBOOK.md static HTML to Next.js, step by step, with agent safety lines
+├── toolbox/
+│   ├── README.md             which tool for which job, one page per category
+│   ├── PROJECTS.md           which project runs on what
+│   └── recipes/              a proven setup to copy for a new project
 └── templates/
     ├── DESIGN-DNA.md         per-project design decisions
     ├── BRAND.md              per-project positioning, short
@@ -39,6 +43,8 @@ my-standards/
 | How should Cursor behave? | `design/design.mdc` |
 | How do I not destroy my rankings? | `seo/SEO-MASTER.md` |
 | How do I move a site from HTML to Next.js safely? | `engineering/MIGRATION-PLAYBOOK.md` |
+| Which software do we use, and why? | [`toolbox/README.md`](toolbox/README.md) |
+| How do I build a new site like an existing one? | [`toolbox/recipes/`](toolbox/recipes/) |
 | What does *this* project look like? | the project's own `design-dna/` |
 | How do I get to a design DNA? | the `flagship-design` Claude skill |
 
