@@ -45,6 +45,10 @@ High-quality work comes from applying strong standards through an iterative proc
 
 For every project, audit customer subscriptions, registrations, and applicable customer submissions against the [Customer Confirmation Email Standard](design/CUSTOMER-CONFIRMATION-EMAIL-STANDARD.md) before implementing or releasing those flows. The standard defines mandatory automation, branded email design and UX, visual reference screenshots, and delivery verification. A database-only signup is incomplete. Apply the project's own brand; do not copy the example identity.
 
+## Mandatory Security Standard
+
+For every project, follow the [Security standard](security/README.md) when you work on databases, logins, keys, forms, payments, servers or AI agents. Run the [security checklist](security/CHECKLIST.md) before every launch. Findings about one project stay in the private repository of that project, never in this public repository.
+
 ## Mandatory Writing Standard
 
 Apply this rule to all brands and all customer, business and public communications, including emails, articles, website copy, social posts and newsletters.
