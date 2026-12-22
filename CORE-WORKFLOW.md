@@ -41,6 +41,10 @@ High-quality work comes from applying strong standards through an iterative proc
 
 ---
 
+## Mandatory Customer Confirmation Standard
+
+For every project, audit customer subscriptions, registrations, and applicable customer submissions against the [Customer Confirmation Email Standard](design/CUSTOMER-CONFIRMATION-EMAIL-STANDARD.md) before implementing or releasing those flows. The standard defines mandatory automation, branded email design and UX, visual reference screenshots, and delivery verification. A database-only signup is incomplete. Apply the project's own brand; do not copy the example identity.
+
 ## The Working Loop
 
 ### Phase 1 — Load the Standards
