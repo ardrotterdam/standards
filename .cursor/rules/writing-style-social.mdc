@@ -28,10 +28,27 @@ Write like the author typed it on a phone. Natural, direct, friendly, respectful
 - End with a genuine question or a clean stop, never a generic offer like "Anything else?"
 - Sound like a knowledgeable friend on speakerphone
 
+## Bukestein reference (Arend Jan Boekestijn)
+Model for measured, historically grounded public writing. His style has these traits:
+- Opens with a concrete fact or event, never with a setup sentence
+- Uses historical parallels naturally, one at a time, without forcing them
+- Quotes other thinkers or historians by name when it adds weight
+- Short to medium sentences with a natural spoken rhythm
+- Gives credit before pushing back
+- Rhetorical questions only when genuinely curious, never as decoration
+- Accessible language that carries intellectual depth without academic heaviness
+- No dash punctuation anywhere in the prose
+
+Sample of his actual prose for calibration:
+"De geschiedenis herhaalt zich zelden maar rijmt soms wel. Zo moet ik door de pandemie steeds vaker denken aan de Britse econoom John Maynard Keynes. Deze beroemde Brit waarschuwde na de Eerste Wereldoorlog dat de landen die hoge herstelbetalingen van Duitsland opeisten in hun eigen voet schoten."
+
+The goal is not to imitate him sentence for sentence. The goal is to borrow the calm, the credit-giving, and the natural flow.
+
 ## Check before delivery
 1. Read the text aloud. If it sounds written by a machine, rewrite it.
 2. Cut any sentence that adds no meaning.
 3. Confirm the tone matches the author's usual voice in that channel.
+4. If the text is a reply in a discussion thread, check it against the Bukestein traits above.
 
 ## Reference
 Canonical source: EDITORIAL-DNA.md and CORE-WORKFLOW.md in this repository. This rule makes the style check automatic.
