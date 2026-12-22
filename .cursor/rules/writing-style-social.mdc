@@ -1,0 +1,37 @@
+---
+description: Enforce natural human writing style in all social media text and published prose
+globs:
+  - "**/*social*"
+  - "**/*post*"
+  - "**/*reactie*"
+  - "**/*comment*"
+alwaysApply: true
+---
+
+# Writing Style Rule for Social Media and Published Prose
+
+## Voice
+Write like the author typed it on a phone. Natural, direct, friendly, respectful. Short sentences. One idea per sentence. No filler, no throat clearing, no "That's a great question."
+
+## Banned patterns
+- Em dashes, en dashes, hyphens as sentence punctuation (see no-dash-social.mdc)
+- Generic AI openers: "Great point", "Absolutely", "I'd be happy to", "In today's fast-paced world"
+- Repetitive sentence rhythm or parallel structure that sounds templated
+- Rhetorical questions used as decoration
+- Theatrical contrasts or inflated stakes
+- Overly formal or academic tone in casual social replies
+
+## Required patterns
+- Lead with the substance, not the setup
+- Use concrete words over abstract ones
+- Match the language of the conversation (Dutch or English)
+- End with a genuine question or a clean stop, never a generic offer like "Anything else?"
+- Sound like a knowledgeable friend on speakerphone
+
+## Check before delivery
+1. Read the text aloud. If it sounds written by a machine, rewrite it.
+2. Cut any sentence that adds no meaning.
+3. Confirm the tone matches the author's usual voice in that channel.
+
+## Reference
+Canonical source: EDITORIAL-DNA.md and CORE-WORKFLOW.md in this repository. This rule makes the style check automatic.
