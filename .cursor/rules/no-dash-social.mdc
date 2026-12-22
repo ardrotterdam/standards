@@ -1,0 +1,36 @@
+---
+description: Enforce no-dash punctuation in all social media text and published prose
+globs:
+  - "**/*social*"
+  - "**/*post*"
+  - "**/*reactie*"
+  - "**/*comment*"
+alwaysApply: true
+---
+
+# No-Dash Rule for Social Media and Published Prose
+
+## The rule
+Never use em dashes, en dashes, or hyphens as sentence punctuation in any text meant for social media, comments, replies, posts, emails, articles, or published prose.
+
+Use a period, comma, or a natural sentence break instead.
+
+## Why
+Readers who are skeptical of AI-generated text treat dashes as a tell. They disengage or block. This rule exists to keep every public text sounding human and typed by hand.
+
+## What stays allowed
+- Hyphens inside official names, correct spellings, URLs, and technical syntax (for example file names, CSS classes, version numbers).
+- The word itself when it is part of a proper noun.
+
+## What is banned
+- Em dash as a pause or separator: "text — more text"
+- En dash as a range in prose: "pages 3–5" (write "pages 3 to 5")
+- Hyphen used mid-sentence as a break: "I went home - it was late"
+
+## Check before delivery
+1. Scan the full text for any dash character used as punctuation.
+2. Replace each with a period, comma, or restructure the sentence.
+3. Read it aloud. If it sounds like a machine wrote it, rewrite it.
+
+## Reference
+This rule mirrors EDITORIAL-DNA.md and CORE-WORKFLOW.md in this repository. Those documents are the canonical source. This Cursor rule makes the check automatic in every conversation that touches social or published text.
