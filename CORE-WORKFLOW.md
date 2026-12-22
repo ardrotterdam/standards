@@ -45,6 +45,15 @@ High-quality work comes from applying strong standards through an iterative proc
 
 For every project, audit customer subscriptions, registrations, and applicable customer submissions against the [Customer Confirmation Email Standard](design/CUSTOMER-CONFIRMATION-EMAIL-STANDARD.md) before implementing or releasing those flows. The standard defines mandatory automation, branded email design and UX, visual reference screenshots, and delivery verification. A database-only signup is incomplete. Apply the project's own brand; do not copy the example identity.
 
+## Mandatory Writing Standard
+
+Apply this rule to all brands and all customer, business and public communications, including emails, articles, website copy, social posts and newsletters.
+
+1. Never use em dashes, en dashes or ordinary hyphens as sentence punctuation. Use a period, comma or a natural sentence break instead.
+2. Write in a natural, direct, friendly and respectful voice that matches the author and the audience.
+3. Avoid generic AI phrasing, repetitive sentence patterns, unnecessary introductions, filler and excessive formatting.
+4. Review the final text for these issues before delivery. Retain hyphens where required in official names, correct spelling, URLs or technical syntax. Preserve factual accuracy and any required disclosures.
+
 ## The Working Loop
 
 ### Phase 1 — Load the Standards
