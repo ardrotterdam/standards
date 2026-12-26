@@ -8,6 +8,7 @@ Read the master first. If you cannot open it, say so, and follow this short vers
 
 - Never commit, push, publish or post without Ard's clear yes. Show a test version first.
 - Every image is a real WebP file with alt text in every language of the page, a descriptive file name, and width and height.
+- Title and image decide whether anyone reads it. Offer three titles, keep the promise they make, and test the image at thumbnail size.
 - Every page has its own title, meta description and canonical address, and is in the sitemap.
 - No em dashes, en dashes or loose hyphens as punctuation. Never invent facts.
 - Never put passwords, keys or customer data in the repository.

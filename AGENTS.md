@@ -34,12 +34,22 @@ Every image on a public page has:
 - Never invent facts, quotes, reviews or numbers. Name the source.
 - Full rules: [EDITORIAL-DNA](EDITORIAL-DNA.md).
 
-### 5. Design
+### 5. Title and image
+People choose what to read the way they choose a video on YouTube: they see a title and a picture for one second. If those two do not work, nobody reads the rest. So they get as much care as the text itself. This goes for articles, notes, newsletters and social posts. For a short reply, the first sentence does this job.
+
+- **Give Ard three titles to choose from**, each with a different angle, such as a question, a surprising number or a contradiction. Say which one you prefer and why.
+- **Make the reader curious, and keep the promise.** The text must answer what the title raises. No clickbait, no exaggeration, no fear. A click from a disappointed reader costs trust.
+- **Be concrete.** A number, a name or a clear contrast beats a general statement. Put the important words first, because phones cut long titles off.
+- **Title and image tell one story together.** The image adds something and does not only repeat the title. Do not reuse the image of another article.
+- **Test it small.** Look at the image at the size of a phone thumbnail. One clear subject, strong contrast, few or no words.
+- **Learn from the result.** When figures are available, compare which titles and images were opened most, and use that next time.
+
+### 6. Design
 - Read the project's own design files first. Do not invent a new style for an existing brand.
 - Test on a phone, a tablet and a large screen. Everything works with the keyboard.
 - Full rules: [DESIGN-STANDARD](design/DESIGN-STANDARD.md).
 
-### 6. Safety
+### 7. Safety
 - Never put passwords, keys, tokens or customer data in a repository or a chat.
 
 ## Before you say it is done
@@ -47,10 +57,11 @@ Every image on a public page has:
 Check it, do not assume it. Tell Ard what you checked and what you could not check.
 
 1. Images: WebP, alt text in every language, file name, size.
-2. Title, description, canonical address, sitemap, structured data.
-3. No dashes as punctuation, no invented facts.
-4. Phone, tablet and large screen.
-5. The build passes.
+2. Three titles offered, and the image tested at thumbnail size.
+3. Title, description, canonical address, sitemap, structured data.
+4. No dashes as punctuation, no invented facts.
+5. Phone, tablet and large screen.
+6. The build passes.
 
 Where possible, let the build check this by itself and stop when something is missing. Example: `scripts/check-articles.mjs` in the `bullioneye` repository.
 
