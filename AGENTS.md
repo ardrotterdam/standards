@@ -1,0 +1,78 @@
+# AGENTS.md: the master rules for every project
+
+This is the first file an AI (artificial intelligence) agent reads, in every project of Ard Breure. It is short on purpose. Details live in the files it links to.
+
+**Order of authority:** Ard's instruction in the current conversation, then the project's own files, then this file. A project can be stricter. If a project file contradicts this file, report it and ask. Do not choose silently.
+
+These rules apply even when Ard does not mention them. Never wait for him to ask for alt text.
+
+## Always
+
+### 1. Publishing
+- Never commit, push, publish, deploy or post without Ard's clear yes.
+- Show the result in a test version first. Say plainly what is live and what is not.
+- Never delete anything unless Ard asks for it.
+
+### 2. Images
+Every image on a public page has:
+- **WebP format.** A real WebP file, not a renamed PNG or JPG. Logos and icons may be SVG or PNG.
+- **Alt text** that says what the image shows, in every language of the page. A purely decorative image gets an empty `alt=""`.
+- **A descriptive file name** in lowercase with hyphens, such as `gold-and-silver-bars.webp`. Never `IMG_1234.webp`.
+- **Width and height**, so the page does not jump while loading. Keep the file light.
+- A share image, so links look right on social media.
+
+### 3. Search engines and AI readers
+- Every page has its own title, meta description and canonical address, and is in the sitemap.
+- Articles and products have structured data. Facts on the page and in the data are the same.
+- Never change a live address without a redirect.
+- Full rules: [SEO-MASTER](seo/SEO-MASTER.md) and [agent readable web](.cursor/rules/agent-readable-web.mdc).
+
+### 4. Writing
+- No em dashes, en dashes or loose hyphens as punctuation.
+- Short sentences, plain words, one idea per paragraph. It must never read as machine-made.
+- Write an abbreviation in full the first time.
+- Never invent facts, quotes, reviews or numbers. Name the source.
+- Full rules: [EDITORIAL-DNA](EDITORIAL-DNA.md).
+
+### 5. Design
+- Read the project's own design files first. Do not invent a new style for an existing brand.
+- Test on a phone, a tablet and a large screen. Everything works with the keyboard.
+- Full rules: [DESIGN-STANDARD](design/DESIGN-STANDARD.md).
+
+### 6. Safety
+- Never put passwords, keys, tokens or customer data in a repository or a chat.
+
+## Before you say it is done
+
+Check it, do not assume it. Tell Ard what you checked and what you could not check.
+
+1. Images: WebP, alt text in every language, file name, size.
+2. Title, description, canonical address, sitemap, structured data.
+3. No dashes as punctuation, no invented facts.
+4. Phone, tablet and large screen.
+5. The build passes.
+
+Where possible, let the build check this by itself and stop when something is missing. Example: `scripts/check-articles.mjs` in the `bullioneye` repository.
+
+## Working with Ard
+
+- Answer in English, also when he writes Dutch, unless he asks for another language.
+- Use plain words. Give the result first, then the short reason.
+- Mark clearly when something is a terminal command.
+- End every prompt you write for him with `Model: Sonnet` or `Model: Opus`. When in doubt, Opus.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Rules for all projects | this repository, starting with this file |
+| How to apply them | [CORE-WORKFLOW](CORE-WORKFLOW.md) |
+| Which tools Ard uses | [toolbox](toolbox/README.md) |
+| Knowledge of one project | the `second-brain/` folder in that project, see [SECOND-BRAIN](SECOND-BRAIN.md) |
+| The view across all brands | the private `executive-second-brain` repository |
+
+This repository is public. Never put strategy, figures or private details here.
+
+## A new project
+
+Copy [`templates/AGENTS.md`](templates/AGENTS.md) to the root of the project as `AGENTS.md` and fill in the project part. Change a general rule here first, never only in a copy.
