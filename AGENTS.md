@@ -86,4 +86,12 @@ This repository is public. Never put strategy, figures or private details here.
 
 ## A new project
 
-Copy [`templates/AGENTS.md`](templates/AGENTS.md) to the root of the project as `AGENTS.md` and fill in the project part. Change a general rule here first, never only in a copy.
+Every new repository on Ard's GitHub is a serious project, and these rules count for it from the first day. Before the first real work in a new repository:
+
+1. Copy [`templates/AGENTS.md`](templates/AGENTS.md) to the root as `AGENTS.md` and fill in the project part with facts. Ask Ard for what you do not know.
+2. Add a `CLAUDE.md` with one line: `@AGENTS.md`. Then Claude reads the same file as Cursor and other agents.
+3. Create `second-brain/README.md` as soon as there is something real to write down, see [SECOND-BRAIN](SECOND-BRAIN.md). Thrillers are the exception: their brain stays outside the repository.
+
+If you open a repository of Ard's that has no link to this master, tell him and offer to add it before you start.
+
+Change a general rule here first, never only in a copy. A project may have a stricter rule, or its own rule for publishing. Write that in the project part of its `AGENTS.md`.
